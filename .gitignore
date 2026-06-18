@@ -1,0 +1,13 @@
+# Credenciais — nunca no repositório
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+
+# VS Code
+.vscode/
