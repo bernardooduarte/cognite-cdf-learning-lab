@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from cognite.client import CogniteClient
 from examples.authentication.client import get_client
 
@@ -15,14 +15,11 @@ def list_timeseries_for_asset(
         print(f"{ts.external_id} | unit: {ts.unit} | {ts.description}")
 
 
-def get_latest_datapoints(
+def get_latest_datapoint(
     client: CogniteClient,
     ts_external_id: str
 ) -> None:
-    datapoints = client.time_series.data.retrieve(
-        external_id=ts_external_id,
-        limit=100
-    )
+    datapoints = client.time_series.data.retrieve_latest(external_id=ts_external_id)
     for dp in datapoints:
         print(f"{dp.timestamp} | {dp.value}")
 
@@ -32,7 +29,7 @@ def get_datapoints_in_range(
     ts_external_id: str,
     hours_back: int = 24
 ) -> None:
-    end = datetime.utcnow()
+    end = datetime.now(timezone.utc)
     start = end - timedelta(hours=hours_back)
 
     datapoints = client.time_series.data.retrieve(

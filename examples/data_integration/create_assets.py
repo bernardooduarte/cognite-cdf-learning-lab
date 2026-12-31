@@ -1,23 +1,23 @@
 from cognite.client import CogniteClient
-from cognite.client.data_classes import Asset
+from cognite.client.data_classes import AssetWrite
 from examples.authentication.client import get_client
 
 
 def create_asset_hierarchy(client: CogniteClient) -> None:
     assets = [
-        Asset(
+        AssetWrite(
             external_id="plant-br-01",
             name="Plant BR-01",
             description="Industrial plant – Brazil",
             metadata={"country": "Brazil", "site": "Juiz de Fora"},
         ),
-        Asset(
+        AssetWrite(
             external_id="unit-a",
             name="Unit A",
             description="Processing unit A",
             parent_external_id="plant-br-01",
         ),
-        Asset(
+        AssetWrite(
             external_id="pump-001",
             name="Pump 001",
             description="Centrifugal pump – Unit A",

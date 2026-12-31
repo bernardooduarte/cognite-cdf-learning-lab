@@ -1,7 +1,6 @@
 from datetime import datetime, timedelta, timezone
 import random
 from cognite.client import CogniteClient
-from cognite.client.data_classes import Datapoints
 from examples.authentication.client import get_client
 
 
